@@ -27,7 +27,7 @@ Let us define the rules of a game and start a match against the AI:
 
 .. code:: python
     
-    from easyAI import TwoPlayerGame, Human_Player, AI_Player, Negamax
+    from easyAI import TwoPlayerGame, Human_Player, AI_Player, Negamax, TranspositionTable
     
     class GameOfBones( TwoPlayerGame ):
         """ In turn, the players remove one, two or three bones from a
@@ -43,7 +43,7 @@ Let us define the rules of a game and start a match against the AI:
         def win(self): return self.pile<=0 # opponent took the last bone ?
         def is_over(self): return self.win() # Game stops when someone wins.
         def show(self): print ("%d bones left in the pile" % self.pile)
-        def scoring(self): return 100 if game.win() else 0 # For the AI
+        def scoring(self): return 100 if self.win() else 0 # For the AI
     
     # Start a match (and store the history of moves when it ends)
     ai = Negamax(13) # The AI will think 13 moves in advance 
